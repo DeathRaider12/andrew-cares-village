@@ -1,0 +1,114 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vintage Design System */
+
+@layer base {
+  :root {
+    --background: 43 31% 94%;
+    --foreground: 30 17% 15%;
+
+    --card: 43 31% 96%;
+    --card-foreground: 30 17% 15%;
+
+    --popover: 43 31% 96%;
+    --popover-foreground: 30 17% 15%;
+
+    --primary: 217 91% 28%;
+    --primary-foreground: 43 31% 96%;
+
+    --secondary: 43 15% 85%;
+    --secondary-foreground: 30 17% 15%;
+
+    --muted: 43 15% 88%;
+    --muted-foreground: 30 10% 40%;
+
+    --accent: 45 100% 42%;
+    --accent-foreground: 43 31% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 43 31% 96%;
+
+    --border: 43 20% 80%;
+    --input: 43 20% 80%;
+    --ring: 217 91% 28%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 43 31% 94%;
+    --sidebar-foreground: 30 17% 15%;
+    --sidebar-primary: 217 91% 28%;
+    --sidebar-primary-foreground: 43 31% 96%;
+    --sidebar-accent: 43 15% 88%;
+    --sidebar-accent-foreground: 30 17% 15%;
+    --sidebar-border: 43 20% 80%;
+    --sidebar-ring: 217 91% 28%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-crimson;
+  }
+}
+
+/* Vintage decorative elements */
+@layer components {
+  .vintage-border {
+    background: linear-gradient(45deg, transparent 30%, hsl(var(--accent)) 30%, hsl(var(--accent)) 35%, transparent 35%),
+      linear-gradient(-45deg, transparent 30%, hsl(var(--accent)) 30%, hsl(var(--accent)) 35%, transparent 35%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 0;
+  }
+
+  .ornate-divider {
+    position: relative;
+  }
+
+  .ornate-divider::before {
+    content: '❦';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: hsl(var(--background));
+    color: hsl(var(--accent));
+    padding: 0 1rem;
+    font-size: 1.5rem;
+  }
+
+  /* Modal improvements */
+  .dialog-content {
+    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Modal content styling */
+  .modal-content {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+  }
+
+  /* Form elements styling */
+  input,
+  select,
+  textarea {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+
+  /* Button styling */
+  button {
+    border: 1px solid transparent;
+  }
+
+  button:hover:not([disabled]) {
+    border-color: hsl(var(--accent));
+  }
+}
